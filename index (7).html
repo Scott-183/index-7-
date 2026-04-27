@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Voice Lessons & Piano Tuning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Pinyon+Script&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-cream: #FAF9F6;
+            --bg-linen: #F2F0EB;
+            --bg-white: #FFFFFF;
+            --text-main: #4A4A4A;
+            --text-heading: #1A1A1A;
+            --text-muted: #8E8E8E;
+            --accent-gold: #C5A059;
+            --accent-gold-light: #D4B982;
+            --accent-terracotta: #A0522D;
+            --accent-terracotta-light: #C17D5C;
+            --border-light: #E5E1D8;
+            --border-accent: #D6CFC1;
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.04);
+            --shadow-inset: inset 0 2px 4px rgba(0,0,0,0.02);
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-linen); /* Base level is linen */
+            line-height: 1.8;
+            letter-spacing: 0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--text-heading);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-top: 4rem;
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-terracotta);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 4rem;
+            background-color: #2C2C2C; /* Deep Charcoal for better definition */
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 2.8rem;
+            font-weight: 400;
+            color: var(--bg-cream);
+            text-transform: none;
+            transition: var(--transition);
+            display: inline-block;
+            line-height: 1;
+            padding-top: 0.2rem;
+        }
+
+        .logo:hover {
+            color: var(--accent-gold-light);
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--bg-linen);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-gold-light);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== MAIN LAYOUT ===== */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        .contact-sidebar {
+            width: 320px;
+            padding: 3rem;
+            border-right: 1px solid var(--border-accent);
+            background-color: var(--bg-cream); /* Sidebar is cream */
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            z-index: 10;
+            overflow-y: auto;
+            box-shadow: var(--shadow-inset);
+        }
+
+        .sidebar-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem; /* Tightened gap to ensure everything fits high up */
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-contact-info h4 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .contact-item {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--text-heading);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .contact-item span {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .social-links a {
+            color: var(--text-heading);
+            font-size: 0.85rem;
+            text-transform: capitalize;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: var(--border-light);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+            text-decoration-color: var(--accent-gold);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .content-area {
+            flex: 1;
+            background-color: var(--bg-white); /* Main content area is white for maximum definition */
+            border-left: 1px solid var(--bg-white);
+        }
+
+        .page-section {
+            display: none;
+            padding: 5rem 6rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: slideUp 0.8s ease;
+        }
+
+        .page-content-wrapper {
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+
+        .page-text {
+            flex: 1.2;
+        }
+
+        .page-image-container {
+            flex: 0.8;
+            position: sticky;
+            top: 120px;
+        }
+
+        .page-image {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        @media (max-width: 1200px) {
+            .page-content-wrapper {
+                flex-direction: column-reverse;
+                gap: 2rem;
+            }
+            .page-image-container {
+                position: static;
+                width: 100%;
+            }
+            .page-image {
+                height: 300px;
+            }
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== BUTTONS ===== */
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            margin-top: 5rem;
+            justify-content: center;
+        }
+
+        .button {
+            padding: 1.2rem 3.5rem;
+            background-color: var(--bg-white);
+            color: var(--text-heading);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid var(--accent-gold);
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.85rem;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: 4px 4px 0px var(--accent-gold);
+            margin-bottom: 4px;
+            margin-right: 4px;
+        }
+
+        .button:hover {
+            background-color: var(--accent-gold);
+            color: #FFF;
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--accent-gold);
+        }
+
+        .button-alt {
+            border-color: var(--accent-terracotta);
+            box-shadow: 4px 4px 0px var(--accent-terracotta);
+        }
+
+        .button-alt:hover {
+            background-color: var(--accent-terracotta);
+            box-shadow: 0px 0px 0px var(--accent-terracotta);
+        }
+
+        /* ===== CONTACT MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--bg-white);
+            padding: 3rem; /* Reduced from 4rem */
+            max-width: 450px;
+            width: 90%;
+            border: 1px solid var(--accent-gold);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            position: relative;
+            text-align: center;
+            animation: slideUp 0.4s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem; /* Adjusted */
+            right: 1.2rem; /* Adjusted */
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--accent-gold);
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1.5rem; /* Reduced from 2.5rem */
+            font-size: 2rem; /* Slightly smaller */
+        }
+
+        .modal-contact-item {
+            margin-bottom: 1.2rem; /* Reduced from 2rem */
+        }
+
+        .modal-contact-item span {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .modal-contact-item strong {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--text-heading);
+        }
+
+        .modal-social {
+            margin-top: 2rem; /* Reduced from 3rem */
+            padding-top: 1.5rem; /* Reduced from 2rem */
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .modal-social a {
+            color: var(--text-heading);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-color: var(--border-light);
+            transition: var(--transition);
+        }
+
+        .modal-social a:hover {
+            color: var(--accent-gold);
+            text-decoration-color: var(--accent-gold);
+        }
+
+        /* ===== SPECIAL SECTIONS ===== */
+        .pricing-highlight, .performance-credits, .audio-player {
+            background-color: var(--bg-cream);
+            padding: 3rem;
+            border-radius: 4px;
+            margin: 3rem 0;
+            border: 1px solid var(--border-accent);
+            box-shadow: var(--shadow-soft);
+            border-left: 4px solid var(--accent-gold); /* Level definition with color */
+        }
+
+        .performance-credits ul li {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+        }
+
+        .performance-credits ul li strong {
+            color: var(--accent-terracotta);
+        }
+
+        .video-container {
+            margin: 4rem 0;
+            padding: 1rem;
+            background: #FFF;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .caption {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            color: #888;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--bg-linen);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-accent);
+        }
+
+        .footer-copyright {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+        }
+
+        /* ===== HAMBURGER ===== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 1px;
+            background-color: var(--text-heading);
+            transition: var(--transition);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .contact-sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+                padding: 4rem 2rem;
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+            }
+
+            .sidebar-contact-info {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 3rem;
+            }
+
+            .page-section {
+                padding: 4rem 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 1.5rem 2rem; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #FFF;
+                flex-direction: column;
+                gap: 0;
+                padding: 2rem 0;
+                text-align: center;
+                border-bottom: 1px solid var(--border-light);
+            }
+            .nav-links.active { display: flex; }
+            .nav-links li { padding: 1.5rem 0; }
+            .hamburger { display: flex; }
+            .cta-buttons { flex-direction: column; }
+            .sidebar-contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVIGATION ===== -->
+    <nav>
+        <a href="#about" class="logo">Joshua Schilling</a>
+        <ul class="nav-links">
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#voice-lessons">Voice Lessons</a></li>
+            <li><a href="#piano-tuning">Piano Tuning</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <!-- ===== MAIN LAYOUT ===== -->
+    <div class="main-container">
+        <!-- CONTACT SIDEBAR -->
+        <aside class="contact-sidebar">
+            <div class="sidebar-contact-info">
+                <h4>Contact</h4>
+                
+                <div class="contact-item">
+                    <span>Phone</span>
+                    [Phone Number]
+                </div>
+
+                <div class="contact-item">
+                    <span>Email</span>
+                    [Email Address]
+                </div>
+
+                <div class="contact-item">
+                    <span>Follow</span>
+                    <div class="social-links">
+                        <a href="#" target="_blank">Instagram</a>
+                        <a href="#" target="_blank">Facebook</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENT AREA -->
+        <main class="content-area">
+        <!-- ABOUT ME PAGE -->
+        <section id="about" class="page-section active">
+            <div class="page-content-wrapper">
+                <div class="page-text">
+                    <h1>About Me</h1>
+                    <div class="about-content">
+                        <p>Music is my lifelong pursuit, built on a foundation of extensive family experience. A North Carolina native and Eagle Scout, I began my musical journey in first grade, receiving piano lessons from my aunt, an accomplished voice professor. I have since developed a background in band, choir, musical theatre, and opera which has shaped me into a well-rounded musician dedicated to the highest standards of musicality.</p>
+                        <p>Currently a Vocal Performance major in my final year at Utah Valley University, I study as a lyric baritone under Dr. Isaac Hurtado. My academic journey has been one of deepening commitment to vocal artistry, transitioning from choral education to specialized performance to refine my identity as a professional singer.</p>
+                        <p>As a piano technician, I carry forward the professional craft I learned directly from my grandfather, who has over 60 years of experience. I approach every instrument with the meticulous care and technical excellence he passed down to me, ensuring your piano receives the benefit of his decades of expertise and my dedicated attention.</p>
+                        <p>My teaching philosophy is holistic: I see every student as a whole person with unique potential. My goal is to help you discover your own voice through a supportive, fulfilling approach that goes beyond technical correction to foster genuine artistic growth.</p>
+                        <div class="cta-buttons">
+                            <a href="#voice-lessons" class="button">Voice Lessons</a>
+                            <a href="#piano-tuning" class="button button-alt">Piano Tuning</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-image-container">
+                    <img src="https://images.unsplash.com/photo-1514119412350-e174d90d280e?auto=format&fit=crop&q=80&w=1000" alt="Sheet music and piano" class="page-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- VOICE LESSONS PAGE -->
+        <section id="voice-lessons" class="page-section">
+            <div class="page-content-wrapper">
+                <div class="page-text">
+                    <h1>Voice Lessons</h1>
+                    <div class="voice-content">
+                        <p>Embark on a journey of vocal discovery and refinement with comprehensive voice lessons, available both in-person and online to accommodate diverse schedules and locations. Instruction is tailored to serve a wide spectrum of students, from beginners taking their first steps in vocal training to advanced singers seeking to hone their craft, specifically serving students within the age range of 14–40. While primary specialization lies in the rich traditions of classical, opera, and musical theatre, the pedagogical approach is flexible and can be expertly adapted to any genre, ensuring that each student's unique artistic aspirations are met.</p>
+                        <h3>Session Lengths & Pricing</h3>
+                        <div class="pricing-highlight">
+                            <p><strong>Standard 50-Minute Session: $45</strong><br>Suited for older teenagers and adults ready for a fuller, more immersive lesson experience.</p>
+                            <p><strong>30-Minute Session: $30</strong><br>Specifically recommended for younger teenagers, who often benefit from a more focused, shorter format.</p>
+                            <p><strong>Flexible Duration</strong><br>Pricing will adjust proportionally based on your specific needs or schedule.</p>
+                        </div>
+                        <h3>Music Theory & Comprehensive Development</h3>
+                        <p>To further enrich the musical education, music theory instruction can be seamlessly incorporated into regular lesson time at no additional charge.</p>
+                        <p>A typical session is structured to cultivate a comprehensive skill set, focusing on essential elements such as healthy vocal technique, balanced breath control, musical expression, enhanced confidence, and overall musicianship.</p>
+                        <p>We invite you to get in touch to schedule your first session or to inquire further about how personalized vocal instruction can help you unlock your full potential.</p>
+                        <div class="cta-buttons">
+                            <button class="button open-contact">Contact to Schedule</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-image-container">
+                    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&q=80&w=1000" alt="Vintage microphone in studio" class="page-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- PIANO TUNING PAGE -->
+        <section id="piano-tuning" class="page-section">
+            <div class="page-content-wrapper">
+                <div class="page-text">
+                    <h1>Piano Tuning</h1>
+                    <div class="piano-content">
+                        <p>Experience the meticulous craft of professional acoustic piano tuning, offered as an in-home service throughout Utah Valley. Based in Orem, Utah, I travel directly to your location, ensuring convenience and personalized attention for your instrument. A nominal travel and gas fee may apply depending on distance. This service is dedicated to tuning all acoustic piano types, including both upright/vertical and grand pianos. Please note that digital pianos are explicitly excluded.</p>
+                        <h3>Craft & Heritage</h3>
+                        <p>The art of piano tuning was a skill I inherited directly from my grandfather, who has dedicated over 60 years to the craft. Having trained under his guidance, I carry forward the technical precision and respect for the instrument that he instilled in me, ensuring professional care for every piano I service.</p>
+                        <h3>Pricing & Consultation</h3>
+                        <p>Pricing for piano tuning services begins at $100. The final price may be adjusted based on the length of the appointment or the inherent complexity of the instrument. Exceptional or concert-level pianos may require additional time and specialized care. Clients are warmly encouraged to reach out for a personalized quote.</p>
+                        <h3>Tuning Frequency & Care Guidelines</h3>
+                        <p>Understanding the optimal care for your instrument is paramount. For upright pianos in a stable environment, annual tuning is recommended. Grand pianos typically thrive with tuning twice per year. Pianos in fluctuating environments should be evaluated as the seasons change.</p>
+                        <p>For pianos that have remained untuned for an extended period, I recommend an initial tuning to a non-standard pitch as a protective first step to stabilize the strings before returning to concert pitch.</p>
+                        <h3>Satisfaction & Support</h3>
+                        <p>Should any concerns arise, it is recommended to allow at least one week for the strings to settle before requesting a return visit. If concerns persist, I will return to address the issue at no additional charge. Basic repair troubleshooting can also be offered as a courtesy during a tuning appointment.</p>
+                        <div class="cta-buttons">
+                            <button class="button open-contact">Request an Appointment</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-image-container">
+                    <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&q=80&w=1000" alt="Piano keys close up" class="page-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO PAGE -->
+        <section id="portfolio" class="page-section">
+            <div class="page-content-wrapper">
+                <div class="page-text">
+                    <h1>Portfolio / Music</h1>
+                    <div class="portfolio-section">
+                        <h2>Performance Credits</h2>
+                        <div class="performance-credits">
+                            <ul>
+                                <li><strong>Albert</strong> — <em>Werther</em> by Massenet, UVU Opera</li>
+                                <li><strong>Bob</strong> — <em>The Old Maid and the Thief</em> by Menotti, UVU Opera</li>
+                                <li><strong>Papageno</strong> — <em>Die Zauberflöte</em> by Mozart, UVU Opera</li>
+                                <li><strong>Baritone</strong> — UVU Chamber Choir, three consecutive years</li>
+                                <li><strong>Baritone</strong> — Utah Valley Choral Scholars, China, Summer 2025</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="portfolio-section">
+                        <h2>Video</h2>
+                        <div class="video-container">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <p class="caption">A formal vocal performance excerpt.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-section">
+                        <h2>Audio</h2>
+                        <div class="audio-player">
+                            <audio controls><source src="/path/to/audio1.mp3" type="audio/mpeg"></audio>
+                            <p class="caption">Vocal performance recording.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-image-container">
+                    <img src="https://images.unsplash.com/photo-1507838596018-bd7c20792e55?auto=format&fit=crop&q=80&w=1000" alt="Opera house interior" class="page-image">
+                </div>
+            </div>
+        </section>
+    </main>
+
+</div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p class="footer-copyright">&copy; 2026 Joshua Schilling. All rights reserved.</p>
+    </footer>
+</div>
+
+    <!-- ===== CONTACT MODAL ===== -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Get in Touch</h2>
+            
+            <div class="modal-contact-item">
+                <span>Phone</span>
+                <strong>[Phone Number]</strong>
+            </div>
+
+            <div class="modal-contact-item">
+                <span>Email</span>
+                <strong>[Email Address]</strong>
+            </div>
+
+            <div class="modal-social">
+                <a href="#" target="_blank">Instagram</a>
+                <a href="#" target="_blank">Facebook</a>
+            </div>
+        </div>
+    </div>!-- ===== JAVASCRIPT ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const navItems = document.querySelectorAll('.nav-links a');
+            const logo = document.querySelector('.logo');
+            const pageSections = document.querySelectorAll('.page-section');
+
+            // Modal Logic
+            const modal = document.getElementById('contactModal');
+            const openButtons = document.querySelectorAll('.open-contact');
+            const closeButton = document.querySelector('.close-modal');
+
+            openButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            closeButton.addEventListener('click', () => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Toggle hamburger menu
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Handle all internal navigation links
+            document.addEventListener('click', (e) => {
+                const target = e.target.closest('a');
+                if (target && target.getAttribute('href') && target.getAttribute('href').startsWith('#')) {
+                    const href = target.getAttribute('href');
+                    if (href === '#') return; // Ignore empty hash links
+                    
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    navigateToPage(targetId);
+                    
+                    // Close mobile menu if open
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    
+                    // Update URL hash without jumping
+                    history.pushState(null, null, href);
+                }
+            });
+
+            // Function to navigate to a page
+            function navigateToPage(pageId) {
+                pageSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                const targetSection = document.getElementById(pageId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            // Handle hash-based navigation
+            window.addEventListener('hashchange', () => {
+                const hash = window.location.hash.substring(1);
+                if (hash) {
+                    navigateToPage(hash);
+                }
+            });
+
+            // Initial hash check
+            const initialHash = window.location.hash.substring(1);
+            if (initialHash && document.getElementById(initialHash)) {
+                navigateToPage(initialHash);
+            } else {
+                navigateToPage('about');
+            }
+        });
+    </script>
+</body>
+</html>
